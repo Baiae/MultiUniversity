@@ -1,243 +1,846 @@
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MultiUniversity — Hip-Hop Label & Creative Ecosystem</title>
 
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>MultiUniversity</title>
-
-
+  //api.fontshare.com" />
+  //api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 
   <style>
+    :root,
+    [data-theme="light"] {
+      --font-display: "Cabinet Grotesk", "Arial Black", sans-serif;
+      --font-body: "Satoshi", Arial, sans-serif;
+
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.7rem, 1rem + 4vw, 5.5rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+
+      --radius-sm: 0.5rem;
+      --radius-md: 0.9rem;
+      --radius-lg: 1.35rem;
+      --radius-xl: 1.8rem;
+      --radius-full: 9999px;
+
+      --content: 1180px;
+
+      --color-bg: #f6f1e8;
+      --color-surface: #fffaf2;
+      --color-surface-2: #efe8dc;
+      --color-border: rgba(27, 21, 13, 0.12);
+      --color-text: #19140d;
+      --color-text-muted: #5e5546;
+      --color-text-faint: #928776;
+      --color-primary: #9f7a2b;
+      --color-primary-hover: #7c5e1f;
+      --color-accent: #8f1d1d;
+      --color-accent-2: #101010;
+      --color-inverse: #f5efe4;
+
+      --shadow-sm: 0 8px 24px rgba(24, 18, 10, 0.08);
+      --shadow-md: 0 18px 48px rgba(24, 18, 10, 0.14);
+      --shadow-lg: 0 30px 80px rgba(24, 18, 10, 0.22);
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #090909;
+      --color-surface: #111111;
+      --color-surface-2: #181818;
+      --color-border: rgba(255, 241, 214, 0.11);
+      --color-text: #f5eee1;
+      --color-text-muted: #c6bca9;
+      --color-text-faint: #867c6e;
+      --color-primary: #d1a846;
+      --color-primary-hover: #e3ba58;
+      --color-accent: #bb2d2d;
+      --color-accent-2: #1a1a1a;
+      --color-inverse: #0d0d0d;
+
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 32px 100px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
     body {
-
-      margin: 0;
-
-      font-family: Arial, sans-serif;
-
-      background: #0a0a0a;
-
-      color: #ffffff;
-
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
       line-height: 1.6;
-
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top right, rgba(209, 168, 70, 0.14), transparent 22%),
+        radial-gradient(circle at left center, rgba(187, 45, 45, 0.14), transparent 20%),
+        var(--color-bg);
     }
 
-
-
-    header {
-
-      background: linear-gradient(135deg, #1a1a1a, #2d1b4d);
-
-      padding: 60px 20px;
-
-      text-align: center;
-
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
     }
 
-
-
-    header h1 {
-
-      font-size: 3em;
-
-      margin: 0;
-
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-
-
-    header p {
-
-      color: #aaa;
-
-      margin-top: 10px;
-
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
     }
 
-
-
-    section {
-
-      padding: 40px 20px;
-
-      max-width: 900px;
-
-      margin: auto;
-
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
     }
 
-
-
-    h2 {
-
-      border-bottom: 2px solid #444;
-
-      padding-bottom: 10px;
-
-      margin-bottom: 20px;
-
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+      z-index: 999;
+      background: var(--color-primary);
+      color: var(--color-inverse);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
     }
 
-
-
-    .card {
-
-      background: #111;
-
-      padding: 15px;
-
-      margin: 10px 0;
-
-      border-left: 4px solid #6c5ce7;
-
+    .container {
+      width: min(calc(100% - 2rem), var(--content));
+      margin-inline: auto;
     }
 
-
-
-    footer {
-
-      text-align: center;
-
-      padding: 20px;
-
-      background: #111;
-
-      color: #777;
-
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(9, 9, 9, 0.72);
+      border-bottom: 1px solid var(--color-border);
     }
 
+    [data-theme="light"] .site-header {
+      background: rgba(246, 241, 232, 0.86);
+    }
+
+    .nav-shell {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-3) 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 44px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      color: var(--color-primary);
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .brand-text strong {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-text span {
+      font-size: var(--text-xs);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--color-text);
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--color-border);
+      display: inline-grid;
+      place-items: center;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .theme-toggle:hover,
+    .theme-toggle:focus-visible {
+      border-color: rgba(209, 168, 70, 0.5);
+      transform: translateY(-1px);
+    }
+
+    main {
+      overflow: clip;
+    }
+
+    .hero {
+      position: relative;
+      min-height: min(100svh, 900px);
+      display: grid;
+      align-items: end;
+      isolation: isolate;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: -3;
+      filter: grayscale(100%) contrast(1.08) brightness(0.46);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(9,9,9,0.22) 0%, rgba(9,9,9,0.56) 38%, rgba(9,9,9,0.92) 100%),
+        linear-gradient(120deg, rgba(187,45,45,0.18), rgba(209,168,70,0.08) 42%, rgba(0,0,0,0.45));
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.22;
+      background:
+        repeating-radial-gradient(circle at 75% 40%,
+          rgba(255,255,255,0.12) 0 1px,
+          transparent 1px 12px);
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      padding: clamp(7rem, 12vw, 11rem) 0 clamp(3.5rem, 7vw, 6rem);
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--color-inverse);
+      width: fit-content;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--color-primary);
+      box-shadow: 0 0 18px rgba(209, 168, 70, 0.75);
+    }
+
+    .hero-copy {
+      max-width: 760px;
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-5);
+      text-wrap: balance;
+    }
+
+    .hero-copy p {
+      max-width: 60ch;
+      color: rgba(245, 239, 228, 0.88);
+      font-size: var(--text-lg);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 0.95rem 1.2rem;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: var(--text-sm);
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-inverse);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--color-primary-hover);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--color-inverse);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .ticker-wrap {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid var(--color-border);
+      background: linear-gradient(90deg, rgba(209,168,70,0.12), rgba(187,45,45,0.12));
+      overflow: hidden;
+    }
+
+    .ticker {
+      display: flex;
+      gap: var(--space-8);
+      padding: 0.9rem 0;
+      min-width: max-content;
+      white-space: nowrap;
+      animation: drift 28s linear infinite;
+      font-size: var(--text-sm);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(-25%); }
+    }
+
+    .section {
+      padding: clamp(3.5rem, 8vw, 6rem) 0;
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-2);
+      margin-bottom: var(--space-8);
+    }
+
+    .section-kicker {
+      font-size: var(--text-xs);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      line-height: 0.98;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      max-width: 62ch;
+      color: var(--color-text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-6);
+    }
+
+    .panel {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+        var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel h3 {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-3);
+      font-size: var(--text-xl);
+    }
+
+    .panel p {
+      color: var(--color-text-muted);
+      max-width: 65ch;
+    }
+
+    .stat-grid,
+    .card-grid,
+    .service-grid,
+    .role-grid {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .stat-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: var(--space-5);
+    }
+
+    .stat {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--color-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .stat span {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .artist-card,
+    .leader-card,
+    .role-card,
+    .service-card,
+    .contact-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .artist-card {
+      grid-column: span 2;
+      padding: var(--space-8);
+      background:
+        linear-gradient(135deg, rgba(209,168,70,0.12), rgba(187,45,45,0.08)),
+        var(--color-surface);
+    }
+
+    .artist-tag,
+    .mini-tag {
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: var(--space-4);
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-full);
+      background: rgba(209, 168, 70, 0.12);
+      border: 1px solid rgba(209, 168, 70, 0.26);
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+    }
+
+    .artist-card h3 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-4);
+    }
+
+    .artist-card p {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-5);
+      max-width: 55ch;
+    }
+
+    .artist-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .pill {
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+      color: var(--color-text);
+    }
+
+    .leader-card,
+    .role-card,
+    .service-card,
+    .contact-card {
+      padding: var(--space-5);
+    }
+
+    .leader-card h3,
+    .role-card h3,
+    .service-card h3,
+    .contact-card h3 {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-2);
+      font-size: 1.35rem;
+    }
+
+    .leader-card p,
+    .role-card p,
+    .service-card p,
+    .contact-card p {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .leader-title,
+    .role-title {
+      display: block;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: var(--text-xs);
+      margin-bottom: var(--space-2);
+      font-weight: 700;
+    }
+
+    .role-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .contact-band {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--space-6);
+      align-items: stretch;
+    }
+
+    .contact-cta h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      line-height: 0.98;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-4);
+    }
+
+    .contact-cta p {
+      color: var(--color-text-muted);
+      max-width: 58ch;
+      margin-bottom: var(--space-5);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .contact-link {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-size: var(--text-sm);
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      border-color: rgba(209, 168, 70, 0.55);
+      color: var(--color-primary);
+    }
+
+    .footer {
+      padding: var(--space-6) 0 var(--space-8);
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-faint);
+      font-size: var(--text-sm);
+    }
+
+    @media (max-width: 1100px) {
+      .grid-2,
+      .contact-band {
+        grid-template-columns: 1fr;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .artist-card {
+        grid-column: span 2;
+      }
+
+      .role-grid,
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-shell {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: var(--space-4);
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.6rem, 13vw, 4.5rem);
+      }
+
+      .hero-copy p {
+        font-size: var(--text-base);
+      }
+
+      .card-grid,
+      .stat-grid,
+      .role-grid,
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .artist-card {
+        grid-column: span 1;
+      }
+
+      .panel,
+      .artist-card,
+      .leader-card,
+      .role-card,
+      .service-card,
+      .contact-card {
+        padding: var(--space-5);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker { animation: none; }
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
-
 </head>
 
-
-
 <body>
-
-
-
-<header>
-
-  <h1>MultiUniversity</h1>
-
-  <p>Home of MUGEN KINGPIN • Where Art Meets System</p>
-
-</header>
-
-
-
-<section>
-
-  <h2>About</h2>
-
-  <p>
-
-    MultiUniversity is a next-generation music label and creative ecosystem.
-
-    We fuse artistry, technology, and strategy to build culture.
-
-  </p>
-
-</section>
-
-
-
-<section>
-
-  <h2>Leadership</h2>
-
-  <div class="card"><strong>CEO:</strong> KashRulez</div>
-
-  <div class="card"><strong>COO:</strong> C-Monay$</div>
-
-  <div class="card"><strong>CTO:</strong> Amaluna</div>
-
-</section>
-
-
-
-<section>
-
-  <h2>Featured Artist</h2>
-
-  <div class="card">
-
-    <strong>MUGEN KINGPIN</strong><br>
-
-    Flagship artist and creative force behind the MultiUniversity movement.
-
-  </div>
-
-</section>
-
-
-
-<section>
-
-  <h2>Label Ecosystem</h2>
-
-  <div class="card">Creative Director — </div>
-
-  <div class="card">Head of A&amp;R — </div>
-
-  <div class="card">Head of Visuals — </div>
-
-  <div class="card">Community Director — </div>
-
-  <div class="card">Brand Strategist — </div>
-
-</section>
-
-
-
-<section>
-
-  <h2>Services</h2>
-
-  <div class="card">Music Production</div>
-
-  <div class="card">Artist Development</div>
-
-  <div class="card">Marketing & Branding</div>
-
-  <div class="card">Distribution & Licensing</div>
-
-  <div class="card">Live Events & Touring</div>
-
-</section>
-
-
-
-<section>
-
-  <h2>Contact</h2>
-
-  <p>
-
-    For collaborations, partnerships, or inquiries:<br>
-
-    <strong>Email:</strong> contact@multiuniversity.io
-
-  </p>
-
-</section>
-
-
-
-<footer>
-
-  © 2026 MultiUniversity — All Rights Reserved
-
-</footer>
-
-
-
-</body>
-
-</html>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a href="#top" class="brand" aria-label="MultiUniversity home">
+        <svg class="brand-mark" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="4" width="64" height="64" rx="18" stroke="currentColor" stroke-width="3"/>
+          <path d="M18 48V24L29 40L36 28L43 40L54 24V48" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ircle cx="56" cy="56" r="4" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">
+          <strong>MultiUniversity</strong>
+          <span>Where art meets system</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#roster">Roster</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3A7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <img
+        class="hero-photo"
+        src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/9673a9c6ad9eef15a8919b2b7eed8040eaefe7e4.jpg"
+        alt=""
+        aria-hidden="true"
+        width="800"
+        height="534"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Independent Hip-Hop Label • Creative Engine</span>
+          <h1 id="hero-title">Build Culture.<br>Break Pattern.<br>Press Play.</h1>
+          <p>
+            MultiUniversity is the home of MUGEN KINGPIN and the command center for a new-school label ecosystem built around sound, strategy, visuals, and movement.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#roster">Explore the roster</a>
+            <a class="btn btn-secondary" href="#contact">Book a collaboration</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <span>Artist Development</span>
+        <span>Vinyl Energy</span>
+        <span>Visual Identity</span>
+        <span>Distribution</span>
+        <span>Live Performance</span>
+        <span>Culture Strategy</span>
+        <span>Music Production</span>
+        <span>Artist Development</span>
+        <span>Vinyl Energy</span>
+        <span>Visual Identity</span>
+        <span>Distribution</span>
+        <span>Live Performance</span>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">About the label</span>
+          <h2>Not a label only.<br>A full creative system.</h2>
+          <p>
+            MultiUniversity fuses music, branding, technology, and long-game strategy into one coordinated platform. The mission is simple: develop artists like movements and build releases like cultural events.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel">
+            <h3>The manifesto</h3>
+            <p>
+              This identity leans into premium underground energy instead of template-corporate polish: dark stage tones, brass accents, bold typography, and a rhythm-first layout that feels more like a label deck than a generic business page.
+            </p>
+
+            <div class="stat-grid">
+              <div class="stat
